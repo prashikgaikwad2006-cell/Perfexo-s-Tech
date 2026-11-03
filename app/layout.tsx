@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SearchModal } from "@/components/SearchModal";
 import { TechProvider } from "@/context/TechContext";
+import { IntroGate } from "@/components/IntroGate";
 
 export const metadata: Metadata = {
   title: "PERFEXO'S TECH — A Global Technology Encyclopedia",
@@ -39,10 +40,12 @@ export default function RootLayout({
       </head>
       <body className="bg-[#050505] text-[#FFFFFF] min-h-screen flex flex-col font-sans antialiased selection:bg-white selection:text-black">
         <TechProvider>
-          <Navbar />
-          <main className="flex-grow">{children}</main>
-          <Footer />
-          <SearchModal />
+          <IntroGate>
+            <Navbar />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+            <SearchModal />
+          </IntroGate>
         </TechProvider>
       </body>
     </html>
