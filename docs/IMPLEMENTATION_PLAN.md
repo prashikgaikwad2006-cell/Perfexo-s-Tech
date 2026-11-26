@@ -55,10 +55,13 @@ Based on the actual repository audit (2026-11-26). Branch: `perfexo-2.0`.
 - [x] Daily claim panel on `/profile` using existing card/pill styles
 - [ ] Apply migration 0002 in Supabase and test live claim flow (user action)
 
-### Phase 6 — Quiz + daily challenges `[ ]`
-- [ ] Reusable quiz engine + per-article quiz links
-- [ ] `POST /api/quiz/attempt` validates answers server-side
-- [ ] Daily challenge rotation + one-claim guard
+### Phase 6 — Quiz + daily challenges `[~]`
+- [x] Reusable quiz engine (`lib/modules/quiz`) with server-only answer validation
+- [x] Catalog-derived deterministic quizzes (no fabricated facts) as fallback
+- [x] `/quiz/[slug]` UI + `/api/quiz/[slug]` + `POST /api/quiz/attempt`
+- [x] Daily challenge API + `/challenge` UI + one-claim-per-day function
+- [x] Correct answers never sent to the browser
+- [ ] Seed editorial quizzes/challenges in Supabase (user action, optional)
 
 ### Phase 7 — Achievements `[ ]`
 - [ ] Data-driven rules from DB

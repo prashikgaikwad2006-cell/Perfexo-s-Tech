@@ -6,8 +6,11 @@ No credentials are needed to build the app. The server helpers read env vars laz
 
 1. Create a Supabase project (free tier is sufficient to start).
 2. In **SQL Editor → New query**, paste and run `supabase/migrations/0001_initial_schema.sql`.
-3. Run `supabase/migrations/0002_treasure_functions.sql` as a second query (server-only XP and daily-claim functions).
-4. Confirm all tables appear under **Table Editor** and that `public_profiles` exists.
+3. Run `supabase/migrations/0002_treasure_functions.sql` (server-only XP and daily-claim functions).
+4. Run `supabase/migrations/0003_quiz_challenges.sql` (attempts, challenge answers, completion functions).
+5. Confirm all tables appear under **Table Editor** and that `public_profiles` exists.
+
+Quizzes work without seeding: `lib/modules/quiz/generator.ts` derives deterministic questions from real catalog metadata on the server, and answers are validated server-side. Editorially authored quizzes and daily challenges can be added to the `quizzes`, `questions` and `challenges` tables later.
 
 Alternatively, with the Supabase CLI linked:
 
