@@ -30,7 +30,9 @@ Copy `.env.example` to `.env.local` and fill in:
 | `NEXT_PUBLIC_SUPABASE_URL` | Project Settings → API → Project URL | Public-safe |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API → anon key | Public-safe, RLS-limited |
 | `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API → service_role key | **Secret — server only** |
-| `AI_API_KEY` | AI provider (Phase 8) | **Secret — server only** |
+| `AI_API_KEY` | AI provider | **Secret — server only** |
+| `AI_BASE_URL` | OpenAI-compatible endpoint (optional) | Public config |
+| `AI_MODEL` | Model id (optional) | Public config |
 
 Add the same values to the Vercel project's Environment Variables before deploying. Never commit `.env.local`.
 

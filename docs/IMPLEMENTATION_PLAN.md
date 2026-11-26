@@ -71,11 +71,13 @@ Based on the actual repository audit (2026-11-26). Branch: `perfexo-2.0`.
 - [x] Achievement cards on `/profile` using existing styles
 - [ ] Apply migration 0004 in Supabase and test live unlock flow (user action)
 
-### Phase 8 — Ask Perfexo `[ ]`
-- [ ] Server-only AI proxy `POST /api/ask-perfexo`
-- [ ] Rate limiting + usage quotas
-- [ ] Article recommendation injection via `lib/catalog`
-- [ ] Voice input / TTS only where browser supports it
+### Phase 8 — Ask Perfexo `[~]`
+- [x] Server-only AI proxy `POST /api/ask-perfexo` (OpenAI-compatible fetch, no SDK)
+- [x] Rate limiting + per-user daily quotas from `entitlements` / `ai_usage`
+- [x] Article recommendation injection via `lib/catalog`
+- [x] `/ask` chat UI, voice input and text-to-speech where supported
+- [x] Offline catalog mode when no AI key is configured (no fabricated answers)
+- [ ] Add AI_API_KEY in Vercel for live generated answers (user action)
 
 ### Phase 9 — Arcade `[ ]`
 - [ ] Game registry + XP caps + session validation
