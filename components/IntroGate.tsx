@@ -37,3 +37,4 @@ export function IntroGate({ children }: { children: React.ReactNode }) {
     </>
   );
 }
+
