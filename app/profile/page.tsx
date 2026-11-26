@@ -7,6 +7,7 @@ import {
   BookOpen,
   Coins,
   Flame,
+  Gift,
   LogIn,
   LogOut,
   ShieldCheck,
@@ -31,6 +32,16 @@ interface SessionState {
   user: SessionUser | null;
 }
 
+interface TreasureStatus {
+  xp: number;
+  coins: number;
+  streakDays: number;
+  level: number;
+  progress: { earnedInLevel: number; needed: number; percent: number };
+  todayClaimed: boolean;
+  nextReward: { xp: number; coins: number };
+}
+
 const inputClass =
   "w-full bg-[#0d0d0d] border border-[#262626] focus:border-neutral-400 rounded-lg px-4 py-3 text-sm text-white placeholder-neutral-500 font-sans outline-none transition-colors";
 
@@ -42,6 +53,8 @@ export default function ProfilePage() {
   const [username, setUsername] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [treasure, setTreasure] = useState<TreasureStatus | null>(null);
+  const [claimMessage, setClaimMessage] = useState<string | null>(null);
 
   const loadSession = useCallback(async () => {
     try {
@@ -56,6 +69,44 @@ export default function ProfilePage() {
   useEffect(() => {
     void loadSession();
   }, [loadSession]);
+
+  const loadTreasure = useCallback(async () => {
+    try {
+      const response = await fetch("/api/treasure/status", { cache: "no-store" });
+      if (!response.ok) return;
+      const data = await response.json();
+      setTreasure(data.status as TreasureStatus);
+    } catch {
+      // Treasure is optional; the profile still renders.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (session?.authenticated) void loadTreasure();
+  }, [session?.authenticated, loadTreasure]);
+
+  const handleClaim = async () => {
+    setBusy(true);
+    setClaimMessage(null);
+    try {
+      const response = await fetch("/api/treasure/daily-claim", { method: "POST" });
+      const data = await response.json();
+      if (!response.ok) {
+        setClaimMessage(data.error || "Unable to claim today's treasure.");
+        return;
+      }
+      setClaimMessage(
+        data.result?.alreadyClaimed
+          ? "You already claimed today's treasure."
+          : `Claimed +${data.result?.rewardXp ?? 0} XP and ${data.result?.rewardCoins ?? 0} coins.`
+      );
+      await loadTreasure();
+    } catch {
+      setClaimMessage("Network error. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -286,13 +337,67 @@ export default function ProfilePage() {
             </div>
 
             <div className="rounded-xl bg-[#0e0e0e] border border-neutral-800 p-6 sm:p-8 shadow-subtle-card">
-              <div className="flex items-center space-x-2 text-neutral-400 font-mono text-xs uppercase tracking-widest mb-4">
+              <div className="flex items-center space-x-2 text-neutral-400 font-mono text-xs uppercase tracking-widest mb-6">
                 <Coins className="w-4 h-4" />
-                <span>Treasure & achievements</span>
+                <span>Perfexo Treasure / Daily Reward</span>
               </div>
-              <p className="font-sans text-sm text-neutral-400 font-light leading-relaxed">
-                Treasure rewards, quizzes and achievement badges are being connected to your
-                profile. Progress will appear here as each module is activated.
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div>
+                  <div className="font-serif text-3xl text-white">{treasure?.coins ?? 0}</div>
+                  <div className="font-mono text-[10px] tracking-widest uppercase text-neutral-500 mt-1">Coins</div>
+                </div>
+                <div>
+                  <div className="font-serif text-3xl text-white">{treasure?.streakDays ?? 0}</div>
+                  <div className="font-mono text-[10px] tracking-widest uppercase text-neutral-500 mt-1">Day streak</div>
+                </div>
+                <div>
+                  <div className="font-serif text-3xl text-white">
+                    +{treasure?.nextReward.xp ?? 10} XP
+                  </div>
+                  <div className="font-mono text-[10px] tracking-widest uppercase text-neutral-500 mt-1">Next reward</div>
+                </div>
+              </div>
+
+              {treasure && (
+                <div className="mb-6">
+                  <div className="flex items-center justify-between font-mono text-[10px] tracking-widest uppercase text-neutral-500 mb-2">
+                    <span>Level {treasure.level} progress</span>
+                    <span>{treasure.progress.needed} XP to next level</span>
+                  </div>
+                  <div className="h-[2px] w-full bg-neutral-800">
+                    <div
+                      className="h-full bg-white transition-all"
+                      style={{ width: `${treasure.progress.percent}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={handleClaim}
+                disabled={busy || treasure?.todayClaimed}
+                className="px-8 py-3 rounded-full bg-white text-black font-mono text-xs tracking-[0.18em] uppercase font-semibold hover:bg-neutral-200 transition-colors inline-flex items-center space-x-2 disabled:opacity-50"
+              >
+                <Gift className="w-4 h-4" />
+                <span>
+                  {busy
+                    ? "Please wait…"
+                    : treasure?.todayClaimed
+                      ? "Claimed today"
+                      : "Claim daily treasure"}
+                </span>
+              </button>
+
+              {claimMessage && (
+                <p className="font-mono text-[11px] text-neutral-300 border-l border-neutral-600 pl-3 mt-4">
+                  {claimMessage}
+                </p>
+              )}
+
+              <p className="font-sans text-xs text-neutral-500 font-light leading-relaxed mt-6">
+                Rewards are calculated on the server. One claim per day is enforced by the database.
               </p>
             </div>
           </div>

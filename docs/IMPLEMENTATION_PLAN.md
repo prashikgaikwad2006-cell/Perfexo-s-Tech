@@ -47,10 +47,13 @@ Based on the actual repository audit (2026-11-26). Branch: `perfexo-2.0`.
 - [ ] Apply env vars in Supabase/Vercel and test live flows (user action)
 - [ ] Migrate admin CRUD from localStorage to server routes (Phase 13/14 with admin UI review)
 
-### Phase 5 — Treasure `[ ]`
-- [ ] `lib/modules/treasure` pure rules (XP, level, coins, streak)
-- [ ] `POST /api/treasure/daily-claim` with server date + PK guard
-- [ ] XP ledger + derived level; no client-trusted numbers
+### Phase 5 — Treasure `[~]`
+- [x] `lib/modules/treasure` pure rules (XP, level, coins, streak)
+- [x] SQL functions `award_xp` / `claim_daily_reward` (security definer, service-role only)
+- [x] `POST /api/treasure/daily-claim` + `GET /api/treasure/status`
+- [x] XP ledger + derived level; no client-trusted numbers
+- [x] Daily claim panel on `/profile` using existing card/pill styles
+- [ ] Apply migration 0002 in Supabase and test live claim flow (user action)
 
 ### Phase 6 — Quiz + daily challenges `[ ]`
 - [ ] Reusable quiz engine + per-article quiz links

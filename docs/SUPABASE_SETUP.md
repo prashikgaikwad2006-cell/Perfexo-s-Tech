@@ -6,7 +6,8 @@ No credentials are needed to build the app. The server helpers read env vars laz
 
 1. Create a Supabase project (free tier is sufficient to start).
 2. In **SQL Editor → New query**, paste and run `supabase/migrations/0001_initial_schema.sql`.
-3. Confirm all tables appear under **Table Editor** and that `public_profiles` exists.
+3. Run `supabase/migrations/0002_treasure_functions.sql` as a second query (server-only XP and daily-claim functions).
+4. Confirm all tables appear under **Table Editor** and that `public_profiles` exists.
 
 Alternatively, with the Supabase CLI linked:
 
