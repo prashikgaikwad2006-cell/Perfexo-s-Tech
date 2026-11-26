@@ -32,10 +32,20 @@ interface SessionState {
   user: SessionUser | null;
 }
 
+interface AchievementView {
+  code: string;
+  title: string;
+  description: string;
+  icon: string | null;
+  unlocked: boolean;
+  progress: { current: number; target: number; percent: number };
+}
+
 interface TreasureStatus {
   xp: number;
   coins: number;
   streakDays: number;
+  articlesRead: number;
   level: number;
   progress: { earnedInLevel: number; needed: number; percent: number };
   todayClaimed: boolean;
@@ -55,6 +65,7 @@ export default function ProfilePage() {
   const [message, setMessage] = useState<string | null>(null);
   const [treasure, setTreasure] = useState<TreasureStatus | null>(null);
   const [claimMessage, setClaimMessage] = useState<string | null>(null);
+  const [achievements, setAchievements] = useState<AchievementView[]>([]);
 
   const loadSession = useCallback(async () => {
     try {
@@ -81,9 +92,23 @@ export default function ProfilePage() {
     }
   }, []);
 
+  const loadAchievements = useCallback(async () => {
+    try {
+      const response = await fetch("/api/achievements", { cache: "no-store" });
+      if (!response.ok) return;
+      const data = await response.json();
+      setAchievements(data.achievements as AchievementView[]);
+    } catch {
+      // Achievements are optional; the profile still renders.
+    }
+  }, []);
+
   useEffect(() => {
-    if (session?.authenticated) void loadTreasure();
-  }, [session?.authenticated, loadTreasure]);
+    if (session?.authenticated) {
+      void loadTreasure();
+      void loadAchievements();
+    }
+  }, [session?.authenticated, loadTreasure, loadAchievements]);
 
   const handleClaim = async () => {
     setBusy(true);
@@ -321,7 +346,7 @@ export default function ProfilePage() {
                 { label: "Level", value: user.level, icon: Sparkles },
                 { label: "Total XP", value: user.xp, icon: Trophy },
                 { label: "Day streak", value: user.streakDays, icon: Flame },
-                { label: "Articles read", value: 0, icon: BookOpen },
+                { label: "Articles read", value: treasure?.articlesRead ?? 0, icon: BookOpen },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -399,6 +424,48 @@ export default function ProfilePage() {
               <p className="font-sans text-xs text-neutral-500 font-light leading-relaxed mt-6">
                 Rewards are calculated on the server. One claim per day is enforced by the database.
               </p>
+            </div>
+
+            <div className="rounded-xl bg-[#0e0e0e] border border-neutral-800 p-6 sm:p-8 shadow-subtle-card">
+              <div className="flex items-center space-x-2 text-neutral-400 font-mono text-xs uppercase tracking-widest mb-6">
+                <Trophy className="w-4 h-4" />
+                <span>Achievements</span>
+              </div>
+
+              {achievements.length === 0 ? (
+                <p className="font-sans text-sm text-neutral-500 font-light">
+                  Achievements will appear here once the database is configured.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {achievements.map((achievement) => (
+                    <div
+                      key={achievement.code}
+                      className={`rounded-lg border p-4 transition-colors ${
+                        achievement.unlocked
+                          ? "bg-neutral-900 border-neutral-600"
+                          : "bg-[#121212] border-neutral-800"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-serif text-lg text-white">{achievement.title}</span>
+                        <span className="font-mono text-[9px] tracking-widest uppercase text-neutral-500">
+                          {achievement.unlocked ? "Unlocked" : `${achievement.progress.current}/${achievement.progress.target}`}
+                        </span>
+                      </div>
+                      <p className="font-sans text-xs text-neutral-400 font-light leading-relaxed mb-3">
+                        {achievement.description}
+                      </p>
+                      <div className="h-[2px] w-full bg-neutral-800">
+                        <div
+                          className="h-full bg-white transition-all"
+                          style={{ width: `${achievement.progress.percent}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}

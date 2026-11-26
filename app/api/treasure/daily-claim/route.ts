@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerUser } from "@/lib/auth/session";
 import { claimDaily } from "@/lib/modules/treasure/server";
+import { evaluateUserAchievements } from "@/lib/modules/achievements/server";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/server/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +15,9 @@ export async function POST(request: Request) {
     if (!user) {
       return NextResponse.json({ error: "Authentication required." }, { status: 401 });
     }
-    return NextResponse.json({ result: await claimDaily(user.id) });
+    const result = await claimDaily(user.id);
+    await evaluateUserAchievements(user.id);
+    return NextResponse.json({ result });
   } catch {
     return NextResponse.json({ error: "Treasure service unavailable." }, { status: 503 });
   }

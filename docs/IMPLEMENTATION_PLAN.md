@@ -63,10 +63,13 @@ Based on the actual repository audit (2026-11-26). Branch: `perfexo-2.0`.
 - [x] Correct answers never sent to the browser
 - [ ] Seed editorial quizzes/challenges in Supabase (user action, optional)
 
-### Phase 7 — Achievements `[ ]`
-- [ ] Data-driven rules from DB
-- [ ] Server-side evaluation after progression events
-- [ ] Existing card styles for badge display
+### Phase 7 — Achievements `[~]`
+- [x] Data-driven rules from DB (`0004_achievements_activity.sql` seed)
+- [x] Pure rule evaluator + server-side evaluation after read/quiz/daily events
+- [x] Domain activity tracking (space / code activity metrics)
+- [x] Article-read XP hook on existing article pages (no UI change)
+- [x] Achievement cards on `/profile` using existing styles
+- [ ] Apply migration 0004 in Supabase and test live unlock flow (user action)
 
 ### Phase 8 — Ask Perfexo `[ ]`
 - [ ] Server-only AI proxy `POST /api/ask-perfexo`

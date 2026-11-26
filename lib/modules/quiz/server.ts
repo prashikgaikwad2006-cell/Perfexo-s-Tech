@@ -1,6 +1,8 @@
 import "server-only";
 import { getAdminClient, getAnonClient } from "@/lib/supabase/server";
 import { awardXp } from "@/lib/modules/treasure/server";
+import { evaluateUserAchievements } from "@/lib/modules/achievements/server";
+import { getCanonicalTechnology } from "@/lib/catalog";
 import { generateQuizFromCatalog } from "./generator";
 import { scoreAttempt, summarize } from "./scoring";
 import type { QuizDefinition, QuizQuestionView, QuizResult } from "./types";
@@ -119,9 +121,14 @@ export async function submitQuizAttempt(
   const result = summarize(graded, quiz.xpReward);
 
   if (quiz.generated) {
+    await getAdminClient().rpc("increment_quiz_completed", {
+      p_user: userId,
+      p_domain: getCanonicalTechnology(slug)?.domainId ?? null,
+    });
     if (result.xpAwarded > 0) {
       await awardXp(userId, result.xpAwarded, "quiz", `generated:${slug}`);
     }
+    await evaluateUserAchievements(userId);
     return result;
   }
 
@@ -134,6 +141,7 @@ export async function submitQuizAttempt(
   });
   if (error) throw new Error(error.message || "Quiz attempt failed");
 
+  await evaluateUserAchievements(userId);
   return { ...result, attemptId: (data as { attemptId?: string })?.attemptId };
 }
 

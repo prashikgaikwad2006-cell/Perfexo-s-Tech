@@ -6,6 +6,7 @@ export interface TreasureStatus {
   xp: number;
   coins: number;
   streakDays: number;
+  articlesRead: number;
   level: number;
   progress: ReturnType<typeof progressToNext>;
   todayClaimed: boolean;
@@ -46,7 +47,7 @@ export async function getTreasureStatus(userId: string): Promise<TreasureStatus>
   const [profileResult, claimResult] = await Promise.all([
     db
       .from("profiles")
-      .select("xp, coins, streak_days")
+      .select("xp, coins, streak_days, articles_read")
       .eq("id", userId)
       .maybeSingle(),
     db
@@ -69,6 +70,7 @@ export async function getTreasureStatus(userId: string): Promise<TreasureStatus>
     xp,
     coins: Number(profileResult.data.coins ?? 0),
     streakDays,
+    articlesRead: Number(profileResult.data.articles_read ?? 0),
     level: progressToNext(xp).level,
     progress: progressToNext(xp),
     todayClaimed: Boolean(claimResult.data),

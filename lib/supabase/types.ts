@@ -47,7 +47,13 @@ export interface Question {
 }
 
 export interface AchievementRule {
-  metric: "articles_read" | "quizzes_completed" | "streak_days" | "games_played" | "space_activities";
+  metric:
+    | "articles_read"
+    | "quizzes_completed"
+    | "streak_days"
+    | "games_played"
+    | "space_activities"
+    | "code_activities";
   op: ">=" | "==";
   value: number;
 }

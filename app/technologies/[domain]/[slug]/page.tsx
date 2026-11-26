@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, notFound } from "next/navigation";
 import {
@@ -48,6 +48,16 @@ export default function TechnologyDetailPage() {
 
   const [activeTab, setActiveTab] = useState<string>("overview");
   const [copied, setCopied] = useState(false);
+
+  // Invisible progression hook: records a read server-side. No UI change.
+  useEffect(() => {
+    if (!tech?.slug) return;
+    void fetch("/api/articles/read", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: tech.slug }),
+    }).catch(() => {});
+  }, [tech?.slug]);
 
   if (!tech) {
     return (
