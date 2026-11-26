@@ -27,11 +27,14 @@ Based on the actual repository audit (2026-11-26). Branch: `perfexo-2.0`.
 - [x] Visual regression spot-check (no page/component styling changed; only invisible metadata + JSON-LD)
 - [x] Checkpoint commit on branch `perfexo-2.0`
 
-### Phase 3 — Database/data model `[ ]`
-- [ ] Supabase project + env vars (server-only secrets)
-- [ ] Apply schema from `docs/DATA_MODEL.md`
-- [ ] RLS policies + `public_profiles` view
-- [ ] Seed quiz/achievement definitions from validated content
+### Phase 3 — Database/data model `[~]`
+- [x] SQL migration with all planned tables, indexes and constraints (`supabase/migrations/0001_initial_schema.sql`)
+- [x] RLS policies + column-level privileges + `public_profiles` view
+- [x] Server-only env helper and Supabase clients (`lib/env`, `lib/supabase`)
+- [x] Setup guide (`docs/SUPABASE_SETUP.md`) and `.env.example`
+- [x] Build verified with no env vars present
+- [ ] Create Supabase project, apply migration, add env vars (user action)
+- [ ] Seed quiz/achievement definitions from validated content (Phase 6/7)
 
 ### Phase 4 — Authentication + profile `[ ]`
 - [ ] Supabase Auth (email/OAuth as approved)

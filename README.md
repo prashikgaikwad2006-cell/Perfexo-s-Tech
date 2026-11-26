@@ -127,6 +127,7 @@ Upgrade documentation lives in [`docs/`](./docs):
 - [`DECISIONS.md`](./docs/DECISIONS.md) — architecture decision records
 - [`DATA_MODEL.md`](./docs/DATA_MODEL.md) — planned Supabase schema, RLS and anti-abuse rules
 - [`IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md) — phased roadmap and verification checklist
+- [`SUPABASE_SETUP.md`](./docs/SUPABASE_SETUP.md) — project setup, environment variables and RLS verification
 
 New platform code lives in `lib/` (`catalog`, `seo`). The existing UI, content and routes are unchanged.
 
