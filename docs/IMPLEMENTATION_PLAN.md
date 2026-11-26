@@ -36,10 +36,16 @@ Based on the actual repository audit (2026-11-26). Branch: `perfexo-2.0`.
 - [ ] Create Supabase project, apply migration, add env vars (user action)
 - [ ] Seed quiz/achievement definitions from validated content (Phase 6/7)
 
-### Phase 4 — Authentication + profile `[ ]`
-- [ ] Supabase Auth (email/OAuth as approved)
-- [ ] Profile page using existing card/typography patterns
-- [ ] Protect admin server-side; migrate from localStorage-only CRUD
+### Phase 4 — Authentication + profile `[~]`
+- [x] Server-verified sessions via `@supabase/ssr` (httpOnly cookies)
+- [x] Auth Route Handlers: signup, login, logout, session + rate limiting
+- [x] `/profile` page using existing card/typography patterns (no navbar/footer changes)
+- [x] Own-profile GET/PATCH API with server-verified user id
+- [x] Admin protected in `middleware.ts` (session + server role claim; production fails closed)
+- [x] Graceful fallback when Supabase is not configured
+- [x] Build verified with no env vars present
+- [ ] Apply env vars in Supabase/Vercel and test live flows (user action)
+- [ ] Migrate admin CRUD from localStorage to server routes (Phase 13/14 with admin UI review)
 
 ### Phase 5 — Treasure `[ ]`
 - [ ] `lib/modules/treasure` pure rules (XP, level, coins, streak)

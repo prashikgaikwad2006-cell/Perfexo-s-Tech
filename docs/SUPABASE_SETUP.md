@@ -22,8 +22,8 @@ Copy `.env.example` to `.env.local` and fill in:
 | Variable | Where to find it | Exposure |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Your production URL (optional locally) | Public |
-| `SUPABASE_URL` | Project Settings → API → Project URL | Public-safe |
-| `SUPABASE_ANON_KEY` | Project Settings → API → anon key | Public-safe, RLS-limited |
+| `NEXT_PUBLIC_SUPABASE_URL` | Project Settings → API → Project URL | Public-safe |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API → anon key | Public-safe, RLS-limited |
 | `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API → service_role key | **Secret — server only** |
 | `AI_API_KEY` | AI provider (Phase 8) | **Secret — server only** |
 
@@ -46,7 +46,21 @@ select * from public.public_profiles where id = auth.uid();
 
 Expected: the `update` is rejected by column privileges. `xp_transactions`, `daily_claims`, `quiz_attempts`, `user_achievements`, `ai_usage`, and `entitlements` are insertable **only** by server routes using the service-role client.
 
-## 4. Server helper usage (Phase 4+)
+## 4. Grant admin access
+
+Admin is a **server-side** role claim. Sign up first, then run (as `postgres` in SQL Editor):
+
+```sql
+update auth.users
+set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}'::jsonb
+where email = 'your-account@example.com';
+```
+
+`middleware.ts` verifies both the session and `app_metadata.role === 'admin'` on every `/admin` request. Without Supabase env vars, the middleware allows access only in development; production fails closed.
+
+User accounts and profiles are available at `/profile` (noindex). Signup/login go through `POST /api/auth/signup` and `POST /api/auth/login`; sessions are httpOnly cookies managed by `@supabase/ssr`.
+
+## 5. Server helper usage (Phase 4+)
 
 ```ts
 import { getAdminClient } from "@/lib/supabase/server";
@@ -58,6 +72,6 @@ const db = getAdminClient(); // server-only; import guarded by `server-only`
 - `getAnonClient()` — public reads that respect RLS.
 - `getUserClient(accessToken)` — reads as a verified user; token must come from a server-validated session.
 
-## 5. Known dependency note
+## 6. Known dependency note
 
 `npm audit` reports advisories against Next.js 14.x (and its bundled PostCSS). The documented fix is a major upgrade to Next 16, which is **not** part of this phase because it risks the locked UI and current deployment. Track this in Phase 13 (Security audit) and upgrade deliberately after feature work, with a full visual regression check.

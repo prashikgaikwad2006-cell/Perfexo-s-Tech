@@ -16,16 +16,35 @@ function readRequired(name: string): string {
   const value = process.env[name];
   if (!value || !value.trim()) {
     throw new Error(
-      `Missing required server environment variable ${name}. Copy .env.example to .env.local and fill it in.`
+      `Missing required environment variable ${name}. Copy .env.example to .env.local and fill it in.`
     );
   }
   return value.trim();
 }
 
-export function getServerEnv(): ServerEnv {
+/**
+ * URL + anon key are public-safe by design (RLS protects data). They are the
+ * only Supabase values the browser and Edge middleware may use.
+ */
+export function getPublicSupabaseConfig(): { url: string; anonKey: string } {
   return {
-    supabaseUrl: readRequired("SUPABASE_URL"),
-    supabaseAnonKey: readRequired("SUPABASE_ANON_KEY"),
+    url: readRequired("NEXT_PUBLIC_SUPABASE_URL"),
+    anonKey: readRequired("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+  };
+}
+
+export function hasPublicSupabaseConfig(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()
+  );
+}
+
+export function getServerEnv(): ServerEnv {
+  const publicConfig = getPublicSupabaseConfig();
+  return {
+    supabaseUrl: publicConfig.url,
+    supabaseAnonKey: publicConfig.anonKey,
     supabaseServiceRoleKey: readRequired("SUPABASE_SERVICE_ROLE_KEY"),
     aiApiKey: process.env.AI_API_KEY?.trim() || undefined,
   };
