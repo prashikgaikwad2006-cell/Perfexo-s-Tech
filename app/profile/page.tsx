@@ -318,7 +318,7 @@ export default function ProfilePage() {
                 <div className="w-14 h-14 rounded-full border border-neutral-700 bg-neutral-900 flex items-center justify-center">
                   {user.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={user.avatarUrl} alt="" className="w-full h-full rounded-full object-cover" />
+                    <img src={user.avatarUrl} alt="" loading="lazy" className="w-full h-full rounded-full object-cover" />
                   ) : (
                     <User className="w-6 h-6 text-neutral-400" />
                   )}

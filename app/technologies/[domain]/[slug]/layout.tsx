@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ALL_TECHNOLOGIES } from "@/data/index";
 import { getCanonicalTechnology } from "@/lib/catalog";
 import { StructuredData } from "@/components/StructuredData";
 import { buildMetadata, siteConfig } from "@/lib/seo/site";
+
+/** Pre-render all known articles without changing the client renderer. */
+export function generateStaticParams() {
+  return ALL_TECHNOLOGIES.map((tech: any) => ({
+    domain: String(tech.primaryDomainId || tech.domainId || "general"),
+    slug: String(tech.slug),
+  }));
+}
 
 export async function generateMetadata({
   params,

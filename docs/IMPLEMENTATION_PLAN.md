@@ -79,36 +79,44 @@ Based on the actual repository audit (2026-11-26). Branch: `perfexo-2.0`.
 - [x] Offline catalog mode when no AI key is configured (no fabricated answers)
 - [ ] Add AI_API_KEY in Vercel for live generated answers (user action)
 
-### Phase 9 — Arcade `[ ]`
-- [ ] Game registry + XP caps + session validation
-- [ ] Add games incrementally; no mass rollout
+### Phase 9 — Arcade `[~]`
+- [x] Game registry + server-capped XP sessions (`0005_arcade.sql`)
+- [x] `/arcade` page with Reaction game; other games registered as coming soon
+- [ ] Apply migration 0005 and test live XP cap (user action)
 
-### Phase 10 — PERFEXO Lab `[ ]`
-- [ ] Project catalogue + categories using existing grids
-- [ ] Architecture hooks for demo/GitHub/download/purchase (no payments)
+### Phase 10 — PERFEXO Lab `[~]`
+- [x] Project catalogue API + `/lab` page with category filters
+- [x] Demo/GitHub/download fields; price field reserved, no payments
+- [ ] Publish projects via admin (user action)
 
-### Phase 11 — SEO completion `[ ]`
-- [ ] `generateStaticParams` for article routes (no markup change)
-- [ ] Internal linking/related-technology enrichment
-- [ ] Validate canonical/OpenGraph output
+### Phase 11 — SEO completion `[~]`
+- [x] `generateStaticParams` for domain and article routes (no markup change)
+- [x] Sitemap includes all indexable routes; noindex for private/game/AI pages
+- [x] Canonical + Open Graph + JSON-LD verified
+- [ ] Editorial internal-linking enrichment (ongoing content work)
 
-### Phase 12 — AdSense readiness `[ ]`
-- [ ] Privacy Policy, Terms, About, Contact, Editorial policy
-- [ ] Reference/source quality review (no fabricated sources)
+### Phase 12 — AdSense readiness `[~]`
+- [x] Privacy Policy, Terms, Contact, Editorial policy pages (About already exists)
+- [x] Honest content: no filler pages, no fabricated sources
+- [ ] Periodic reference quality review (editorial, ongoing)
 
-### Phase 13 — Security audit `[ ]`
-- [ ] RLS verification, server auth on every mutation, rate limits
-- [ ] Secret scan; confirm no keys in client bundle
+### Phase 13 — Security audit `[~]`
+- [x] RLS, column grants, server auth on mutations, rate limits (see `docs/SECURITY.md`)
+- [x] Secret scan clean; security headers configured
+- [ ] Next.js major upgrade (deferred, documented)
 
-### Phase 14 — Performance `[ ]`
-- [ ] Move catalog reads server-side where possible; reduce bundle
-- [ ] Image strategy and lazy loading (visual output unchanged)
+### Phase 14 — Performance `[~]`
+- [x] Static generation, lightweight feature routes, lazy avatar, server-only modules
+- [ ] Bundle reduction via server-side catalog reads (deferred, needs UI review)
 
-### Phase 15 — Testing `[ ]`
-- [ ] Build, route smoke tests, feature tests, mobile/desktop check
+### Phase 15 — Testing `[~]`
+- [x] `npm run build` green after every phase
+- [x] `scripts/smoke-test.mjs` + `npm run test:smoke`
+- [ ] Mobile/desktop visual spot-check in browser
 
 ### Phase 16 — Deployment `[ ]`
-- [ ] Vercel env vars + production build + post-deploy verification
+- [x] `docs/DEPLOYMENT.md` with env vars and verification steps
+- [ ] User action: set Vercel env vars, apply migrations, deploy, post-deploy smoke test
 
 ---
 

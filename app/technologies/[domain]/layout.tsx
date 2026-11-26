@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { getDomainById } from "@/data/index";
+import { TECHNOLOGY_DOMAINS, getDomainById } from "@/data/index";
 import { buildMetadata } from "@/lib/seo/site";
+
+export function generateStaticParams() {
+  return TECHNOLOGY_DOMAINS.map((domain) => ({ domain: domain.id }));
+}
 
 export async function generateMetadata({
   params,

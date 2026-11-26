@@ -128,6 +128,12 @@ Upgrade documentation lives in [`docs/`](./docs):
 - [`DATA_MODEL.md`](./docs/DATA_MODEL.md) — planned Supabase schema, RLS and anti-abuse rules
 - [`IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md) — phased roadmap and verification checklist
 - [`SUPABASE_SETUP.md`](./docs/SUPABASE_SETUP.md) — project setup, environment variables and RLS verification
+- [`SECURITY.md`](./docs/SECURITY.md) — controls, accepted risks and verification
+- [`PERFORMANCE.md`](./docs/PERFORMANCE.md) — bundle, caching and deferred optimizations
+- [`DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — Vercel pre-flight, deploy and rollback
+
+### New feature routes
+`/profile` · `/ask` · `/quiz/[slug]` · `/challenge` · `/arcade` · `/lab` · `/privacy` · `/terms` · `/contact` · `/editorial-policy`
 
 New platform code lives in `lib/` (`catalog`, `seo`). The existing UI, content and routes are unchanged.
 
