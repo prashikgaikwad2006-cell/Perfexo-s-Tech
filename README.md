@@ -119,6 +119,17 @@ Visit `http://localhost:3000` in your web browser.
 
 ---
 
+## ✦ Architecture (PERFEXO Technology 2.0)
+
+Upgrade documentation lives in [`docs/`](./docs):
+
+- [`ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — layer map, data flow, module boundaries, SEO strategy
+- [`DECISIONS.md`](./docs/DECISIONS.md) — architecture decision records
+- [`DATA_MODEL.md`](./docs/DATA_MODEL.md) — planned Supabase schema, RLS and anti-abuse rules
+- [`IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md) — phased roadmap and verification checklist
+
+New platform code lives in `lib/` (`catalog`, `seo`). The existing UI, content and routes are unchanged.
+
 ## ✦ Attribution & License
 Created & Founded by **Gaikwad Prashik**.  
 All rights reserved © 2026 PERFEXO'S TECH.

@@ -1,0 +1,100 @@
+# PERFEXO Technology 2.0 — Implementation Plan
+
+Based on the actual repository audit (2026-11-26). Branch: `perfexo-2.0`.
+
+## Status legend
+`[x]` done · `[~]` in progress · `[ ]` pending · `[!]` blocked by decision
+
+---
+
+### Phase 0 — Safety checkpoint `[x]`
+- [x] Audit repo, confirm no source edits during audit
+- [x] Create branch `perfexo-2.0`
+- [x] Commit pre-existing user edits (`083b231`)
+
+### Phase 1 — Full audit `[x]`
+- [x] Framework, structure, routes, data, auth, deployment, UI, risks
+- [x] Baseline `npm run build` green (13 routes)
+
+### Phase 2 — Architecture + UI-neutral SEO `[x]`
+- [x] `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/DATA_MODEL.md`
+- [x] Canonical catalog adapter (`lib/catalog`)
+- [x] SEO helpers (`lib/seo/site.ts`)
+- [x] `app/sitemap.ts`, `app/robots.ts`
+- [x] Per-route server metadata layouts (zero visual change)
+- [x] JSON-LD (Organization/WebSite + TechArticle)
+- [x] Verify build + route smoke test (15 routes, all HTTP 200, identical page bundle sizes)
+- [x] Visual regression spot-check (no page/component styling changed; only invisible metadata + JSON-LD)
+- [x] Checkpoint commit on branch `perfexo-2.0`
+
+### Phase 3 — Database/data model `[ ]`
+- [ ] Supabase project + env vars (server-only secrets)
+- [ ] Apply schema from `docs/DATA_MODEL.md`
+- [ ] RLS policies + `public_profiles` view
+- [ ] Seed quiz/achievement definitions from validated content
+
+### Phase 4 — Authentication + profile `[ ]`
+- [ ] Supabase Auth (email/OAuth as approved)
+- [ ] Profile page using existing card/typography patterns
+- [ ] Protect admin server-side; migrate from localStorage-only CRUD
+
+### Phase 5 — Treasure `[ ]`
+- [ ] `lib/modules/treasure` pure rules (XP, level, coins, streak)
+- [ ] `POST /api/treasure/daily-claim` with server date + PK guard
+- [ ] XP ledger + derived level; no client-trusted numbers
+
+### Phase 6 — Quiz + daily challenges `[ ]`
+- [ ] Reusable quiz engine + per-article quiz links
+- [ ] `POST /api/quiz/attempt` validates answers server-side
+- [ ] Daily challenge rotation + one-claim guard
+
+### Phase 7 — Achievements `[ ]`
+- [ ] Data-driven rules from DB
+- [ ] Server-side evaluation after progression events
+- [ ] Existing card styles for badge display
+
+### Phase 8 — Ask Perfexo `[ ]`
+- [ ] Server-only AI proxy `POST /api/ask-perfexo`
+- [ ] Rate limiting + usage quotas
+- [ ] Article recommendation injection via `lib/catalog`
+- [ ] Voice input / TTS only where browser supports it
+
+### Phase 9 — Arcade `[ ]`
+- [ ] Game registry + XP caps + session validation
+- [ ] Add games incrementally; no mass rollout
+
+### Phase 10 — PERFEXO Lab `[ ]`
+- [ ] Project catalogue + categories using existing grids
+- [ ] Architecture hooks for demo/GitHub/download/purchase (no payments)
+
+### Phase 11 — SEO completion `[ ]`
+- [ ] `generateStaticParams` for article routes (no markup change)
+- [ ] Internal linking/related-technology enrichment
+- [ ] Validate canonical/OpenGraph output
+
+### Phase 12 — AdSense readiness `[ ]`
+- [ ] Privacy Policy, Terms, About, Contact, Editorial policy
+- [ ] Reference/source quality review (no fabricated sources)
+
+### Phase 13 — Security audit `[ ]`
+- [ ] RLS verification, server auth on every mutation, rate limits
+- [ ] Secret scan; confirm no keys in client bundle
+
+### Phase 14 — Performance `[ ]`
+- [ ] Move catalog reads server-side where possible; reduce bundle
+- [ ] Image strategy and lazy loading (visual output unchanged)
+
+### Phase 15 — Testing `[ ]`
+- [ ] Build, route smoke tests, feature tests, mobile/desktop check
+
+### Phase 16 — Deployment `[ ]`
+- [ ] Vercel env vars + production build + post-deploy verification
+
+---
+
+## Phase exit checklist (every phase)
+1. `npm run build` passes.
+2. Existing routes/features still work.
+3. UI tokens and layout unchanged (compare against locked design).
+4. No new secrets in client code.
+5. `git status` matches intended changes only.
