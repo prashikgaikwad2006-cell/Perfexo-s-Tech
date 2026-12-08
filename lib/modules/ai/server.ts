@@ -45,20 +45,17 @@ export async function askPerfexo(
   if (!userId) throw new Error("Sign in to use ASK PERFEXO.");
 
   const db = getAdminClient();
-  const today = new Date().toISOString().slice(0, 10);
-  const [usageResult, entitlementResult] = await Promise.all([
-    db
-      .from("ai_usage")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", userId)
-      .gte("created_at", `${today}T00:00:00Z`),
-    db.from("entitlements").select("ai_daily_limit").eq("user_id", userId).maybeSingle(),
-  ]);
+  const reservationResult = await db.rpc("reserve_ai_usage", {
+    p_user: userId,
+  });
+  if (reservationResult.error) {
+    throw new Error("Unable to verify ASK PERFEXO quota.");
+  }
 
-  const used = Number(usageResult.count ?? 0);
-  const limit = Number(entitlementResult.data?.ai_daily_limit ?? 20);
-
-  if (used >= limit) {
+  const reservation = reservationResult.data as
+    | { allowed?: boolean; remaining?: number; usageId?: string }
+    | null;
+  if (!reservation?.allowed) {
     return {
       answer: "You have reached today's ASK PERFEXO limit. Explore the encyclopedia or try again tomorrow.",
       recommendations,
@@ -69,27 +66,25 @@ export async function askPerfexo(
 
   try {
     const result = await callAiProvider(messages, buildSystemPrompt(recommendations));
-    await db.from("ai_usage").insert({
-      user_id: userId,
-      feature: "ask-perfexo",
-      tokens_in: result.tokensIn,
-      tokens_out: result.tokensOut,
-      success: true,
+    await db.rpc("finish_ai_usage", {
+      p_usage: reservation.usageId,
+      p_success: true,
+      p_tokens_in: result.tokensIn,
+      p_tokens_out: result.tokensOut,
     });
 
     return {
       answer: result.content,
       recommendations,
       mode: "ai",
-      remaining: Math.max(0, limit - used - 1),
+      remaining: Number(reservation.remaining ?? 0),
     };
   } catch (error) {
-    await db.from("ai_usage").insert({
-      user_id: userId,
-      feature: "ask-perfexo",
-      tokens_in: 0,
-      tokens_out: 0,
-      success: false,
+    await db.rpc("finish_ai_usage", {
+      p_usage: reservation.usageId,
+      p_success: false,
+      p_tokens_in: 0,
+      p_tokens_out: 0,
     });
     throw error;
   }

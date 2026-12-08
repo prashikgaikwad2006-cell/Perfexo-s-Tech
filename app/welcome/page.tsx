@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -20,6 +20,13 @@ export default function WelcomePage() {
   const [mounted, setMounted] = useState(false);
   const [isEntering, setIsEntering] = useState(false);
 
+  const handleEnter = useCallback((href: string) => {
+    setIsEntering(true);
+    setTimeout(() => {
+      router.push(href);
+    }, 400);
+  }, [router]);
+
   useEffect(() => {
     setMounted(true);
 
@@ -31,14 +38,7 @@ export default function WelcomePage() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  const handleEnter = (href: string) => {
-    setIsEntering(true);
-    setTimeout(() => {
-      router.push(href);
-    }, 400);
-  };
+  }, [handleEnter]);
 
   return (
     <div

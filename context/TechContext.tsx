@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { TechnologyArticle } from "@/data/technologies";
 import { TechnologyDomain, TECHNOLOGY_DOMAINS } from "@/data/domains";
 import { ALL_TECHNOLOGIES } from "@/data/index";
@@ -96,8 +102,8 @@ export function TechProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const openSearch = () => setIsSearchOpen(true);
-  const closeSearch = () => setIsSearchOpen(false);
+  const openSearch = useCallback(() => setIsSearchOpen(true), []);
+  const closeSearch = useCallback(() => setIsSearchOpen(false), []);
 
   const toggleBookmark = (slug: string) => {
     setSavedSlugs((prev) =>

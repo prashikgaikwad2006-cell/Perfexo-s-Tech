@@ -9,6 +9,8 @@ export function SearchModal() {
   const { isSearchOpen, closeSearch, technologies, domains } = useTechContext();
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const quickPills = [
     "ASML EUV Lithography",
@@ -29,11 +31,45 @@ export function SearchModal() {
 
   useEffect(() => {
     if (isSearchOpen) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
       setTimeout(() => inputRef.current?.focus(), 50);
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          closeSearch();
+          return;
+        }
+        if (event.key === "Tab" && dialogRef.current) {
+          const focusable = Array.from(
+            dialogRef.current.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          ).filter((element) => !element.hasAttribute("hidden"));
+
+          if (focusable.length === 0) {
+            event.preventDefault();
+            return;
+          }
+
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      };
+      document.addEventListener("keydown", handleKeyDown);
+      return () => {
+        document.removeEventListener("keydown", handleKeyDown);
+        previousFocusRef.current?.focus();
+      };
     } else {
       setQuery("");
     }
-  }, [isSearchOpen]);
+  }, [isSearchOpen, closeSearch]);
 
   if (!isSearchOpen) return null;
 
@@ -69,7 +105,13 @@ export function SearchModal() {
       {/* Background click to dismiss */}
       <div className="fixed inset-0 -z-10" onClick={closeSearch} />
 
-      <div className="w-full max-w-3xl bg-[#0d0d0d] border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search PERFEXO's technology encyclopedia"
+        className="w-full max-w-3xl bg-[#0d0d0d] border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+      >
         {/* Search Input Bar */}
         <div className="flex items-center px-5 py-4 border-b border-neutral-800 bg-[#121212]">
           <Search className="w-5 h-5 text-neutral-400 mr-3 shrink-0" />

@@ -3,7 +3,7 @@ import { createServerAuthClient } from "@/lib/auth/session";
 
 export async function POST() {
   try {
-    const supabase = createServerAuthClient();
+    const supabase = await createServerAuthClient();
     await supabase.auth.signOut();
     return NextResponse.json({ ok: true });
   } catch {

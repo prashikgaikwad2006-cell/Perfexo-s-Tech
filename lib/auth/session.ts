@@ -5,8 +5,8 @@ import type { User } from "@supabase/supabase-js";
 import { getPublicSupabaseConfig } from "@/lib/env/server";
 
 /** Server-only Supabase client bound to the request's httpOnly cookies. */
-export function createServerAuthClient() {
-  const cookieStore = cookies();
+export async function createServerAuthClient() {
+  const cookieStore = await cookies();
   const { url, anonKey } = getPublicSupabaseConfig();
 
   return createServerClient(url, anonKey, {
@@ -29,7 +29,7 @@ export function createServerAuthClient() {
 
 /** Verifies the session on the server. Never trust a client-supplied user id. */
 export async function getServerUser(): Promise<User | null> {
-  const supabase = createServerAuthClient();
+  const supabase = await createServerAuthClient();
   const {
     data: { user },
     error,

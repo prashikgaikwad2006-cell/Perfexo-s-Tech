@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const supabase = createServerAuthClient();
+    const supabase = await createServerAuthClient();
     const { data, error } = await supabase.auth.signUp({
       email,
       password,

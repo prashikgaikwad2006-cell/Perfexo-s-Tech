@@ -28,6 +28,34 @@ export default function SportsTechHubPage() {
       t.secondaryDomainIds?.includes("sports-technologies")
   );
 
+  const visibleSportsTech =
+    selectedSport === "all"
+      ? sportsTechList
+      : sportsTechList.filter((tech: any) => {
+          const searchable = [
+            tech.title,
+            tech.tagline,
+            tech.overview,
+            tech.simpleExplanation,
+            tech.subcategory,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+
+          const categoryTerms: Record<string, string[]> = {
+            cricket: ["cricket", "bat", "drs", "hawkeye", "hawk-eye", "snick", "stump"],
+            football: ["football", "soccer", "offside", "match ball", "goal-line"],
+            motorsport: ["formula 1", "formula-1", "motorsport", "mgu", "hybrid"],
+            tennis: ["tennis", "racket", "racquet", "hawk-eye"],
+            athletics: ["athletics", "running", "runner", "track", "wearable", "biometric"],
+          };
+
+          return (categoryTerms[selectedSport] ?? []).some((term) =>
+            searchable.includes(term)
+          );
+        });
+
   const sportCategories = [
     { id: "all", name: "All Sports Technologies" },
     { id: "cricket", name: "Cricket" },
@@ -134,12 +162,12 @@ export default function SportsTechHubPage() {
               </h2>
             </div>
             <span className="font-mono text-xs text-neutral-400">
-              {sportsTechList.length} Technical Entries Documented
+              {visibleSportsTech.length} Technical Entries Documented
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {sportsTechList.map((tech: any) => (
+            {visibleSportsTech.map((tech: any) => (
               <Link
                 key={tech.slug}
                 href={`/technologies/${tech.primaryDomainId || tech.domainId}/${tech.slug}`}
@@ -285,7 +313,7 @@ export default function SportsTechHubPage() {
               <h4 className="font-serif text-base text-white">Goal-Line Technology</h4>
               <p className="text-neutral-400 leading-relaxed">
                 7 high-speed cameras per goal post detecting ball boundary crossing within 1 millimeter
-                and transmitting encrypted alerts to the referee's watch in under 1 second.
+                and transmitting encrypted alerts to the referee&apos;s watch in under 1 second.
               </p>
             </div>
 

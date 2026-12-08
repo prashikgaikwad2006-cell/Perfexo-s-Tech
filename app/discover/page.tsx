@@ -44,7 +44,7 @@ const DISCOVERY_STORIES: DiscoveryStory[] = [
     keyInsight:
       "Over 40% of the nitrogen atoms in the tissues of living human beings today were synthesized through the Haber-Bosch reaction.",
     imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80",
-    techSlug: "staged-combustion-rocket-engine",
+    techSlug: "haber-bosch-ammonia-synthesis",
     domainId: "chemical-technology",
   },
   {

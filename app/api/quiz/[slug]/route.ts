@@ -5,10 +5,11 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   _request: Request,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const quiz = await getQuizBySlug(params.slug);
+    const { slug } = await params;
+    const quiz = await getQuizBySlug(slug);
     if (!quiz) {
       return NextResponse.json({ error: "Quiz not found." }, { status: 404 });
     }

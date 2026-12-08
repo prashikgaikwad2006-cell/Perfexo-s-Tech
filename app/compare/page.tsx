@@ -24,7 +24,7 @@ export default function ComparePage() {
     {
       label: "Pozzolanic Concrete vs Modern Structures",
       slugA: "pozzolanic-roman-concrete",
-      slugB: "tokamak-nuclear-fusion",
+      slugB: "post-tensioned-reinforced-concrete-superstructures",
     },
     {
       label: "Staged Combustion vs AI Computing",

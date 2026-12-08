@@ -10,7 +10,10 @@ export async function GET() {
     const challenge = await getDailyChallenge();
     return NextResponse.json({ challenge });
   } catch {
-    return NextResponse.json({ challenge: null });
+    return NextResponse.json(
+      { error: "Challenge service unavailable." },
+      { status: 503 }
+    );
   }
 }
 

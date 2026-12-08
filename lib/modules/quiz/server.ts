@@ -158,13 +158,14 @@ export interface DailyChallenge {
 
 export async function getDailyChallenge(): Promise<DailyChallenge | null> {
   const today = new Date().toISOString().slice(0, 10);
-  const { data } = await getAnonClient()
+  const { data, error } = await getAnonClient()
     .from("challenges")
     .select("slug, title, prompt, category, options, xp_reward, coins_reward")
     .eq("available_on", today)
     .eq("is_active", true)
     .maybeSingle();
 
+  if (error) throw new Error(error.message || "Unable to load today's challenge");
   if (!data) return null;
 
   return {

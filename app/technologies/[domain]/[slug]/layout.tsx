@@ -16,15 +16,16 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { domain: string; slug: string };
+  params: Promise<{ domain: string; slug: string }>;
 }): Promise<Metadata> {
-  const tech = getCanonicalTechnology(params.slug);
+  const { domain, slug } = await params;
+  const tech = getCanonicalTechnology(slug);
 
   if (!tech) {
     return buildMetadata({
       title: "Technology Record Not Found",
       description: "This technology has not yet been catalogued on PERFEXO'S TECH.",
-      path: `/technologies/${params.domain}/${params.slug}`,
+      path: `/technologies/${domain}/${slug}`,
       index: false,
     });
   }
@@ -42,9 +43,10 @@ export default async function ArticleLayout({
   params,
 }: {
   children: ReactNode;
-  params: { domain: string; slug: string };
+  params: Promise<{ domain: string; slug: string }>;
 }) {
-  const tech = getCanonicalTechnology(params.slug);
+  const { slug } = await params;
+  const tech = getCanonicalTechnology(slug);
 
   const articleSchema = tech
     ? {

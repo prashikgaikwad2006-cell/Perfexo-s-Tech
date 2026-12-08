@@ -10,9 +10,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { domain: string };
+  params: Promise<{ domain: string }>;
 }): Promise<Metadata> {
-  const domain = getDomainById(params.domain);
+  const { domain: domainId } = await params;
+  const domain = getDomainById(domainId);
   const name = domain?.name || "Technology Domain";
 
   return buildMetadata({
@@ -20,7 +21,7 @@ export async function generateMetadata({
     description:
       domain?.description ||
       `Explore the ${name} domain on PERFEXO'S TECH: researched articles, components, applications and future developments.`,
-    path: `/technologies/${params.domain}`,
+    path: `/technologies/${domainId}`,
   });
 }
 
